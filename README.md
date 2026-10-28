@@ -6,7 +6,8 @@ A responsive personal portfolio built with React and TypeScript, with an Express
 
 - Portfolio sections for home, about, skills, projects, and contact
 - Manga and comic theme toggle
-- Translated interface using i18next
+- English interface with on-demand Japanese translation using Google Cloud Translation and i18next
+- Japanese translations cached in the visitor's browser after the first successful translation
 - Filterable project cards
 - Express contact API with Helmet, CORS, JSON size limits, and rate limiting
 - SMTP email delivery through Nodemailer
@@ -24,8 +25,10 @@ flowchart LR
     subgraph Server["Express server · server/"]
         API[REST API]
         Contact[Contact controller]
+        Translation[Translation controller]
         Mailer[Nodemailer mailer]
     end
+    Google[Google Cloud Translation]
     SMTP[SMTP provider]
     Inbox[Portfolio inbox]
 
@@ -34,6 +37,8 @@ flowchart LR
     UI --> Form
     Form -->|POST /api/contact| API
     API --> Contact
+    UI -->|POST /api/translate| API
+    API --> Translation --> Google
     Contact --> Mailer
     Mailer --> SMTP --> Inbox
 ```
@@ -82,7 +87,7 @@ sequenceDiagram
         ├── config/           # Environment configuration
         ├── controllers/      # Request handlers
         ├── middleware/       # Error handling
-        ├── routes/           # Health and contact API routes
+        ├── routes/           # Health, contact, and translation API routes
         ├── utils/            # Email delivery
         ├── app.js
         └── server.js
@@ -100,17 +105,22 @@ cd ../server
 npm install
 ```
 
-Configure the server by copying `server/.env.example` to `server/.env` and setting the SMTP values:
+Configure the server by copying `server/.env.example` to `server/.env`, setting the SMTP values, and adding a Google Cloud Translation API key:
 
 ```dotenv
 PORT=5000
 CLIENT_URL=http://localhost:3000
+GOOGLE_TRANSLATE_API_KEY=your_google_cloud_translation_api_key
 MAIL_HOST=smtp.example.com
 MAIL_PORT=587
 MAIL_USER=your_email@example.com
 MAIL_PASS=your_password
 CONTACT_TO=your_email@example.com
 ```
+
+Enable the Cloud Translation API for your Google Cloud project, enable billing as required by Google, and restrict the API key to Cloud Translation. Keep the key only in the server's environment; never put it in a `REACT_APP_*` variable or browser code. The translation endpoint accepts only English-to-Japanese text batches and is rate limited.
+
+On the first language switch, the client sends the app's interface, project, and skills text to the Express API for translation. The returned catalog is cached in local storage and reused on later visits. When editing English text in `client/src/i18n.ts`, `client/src/data/projects.ts`, or `client/src/data/skills.ts`, increment `CACHE_KEY` in `client/src/i18n.ts` so users fetch an updated Japanese catalog.
 
 The client defaults to `http://localhost:5000` for API requests. To use a different API origin, create `client/.env` and set:
 
@@ -133,6 +143,7 @@ npm start
 The client runs at `http://localhost:3000`; the API runs at `http://localhost:5000`. The health endpoint is `GET /api/health`.
 
 > Without all SMTP settings (`MAIL_HOST`, `MAIL_USER`, `MAIL_PASS`, and `CONTACT_TO`), the API logs that email delivery was skipped. Configure these values to receive contact submissions.
+> This repository currently uses Create React App (`react-scripts`), not Vite; its client API URL therefore uses the `REACT_APP_API_URL` prefix.
 
 ## Tests
 

@@ -3,6 +3,7 @@ require("dotenv").config();
 const env = {
   port: process.env.PORT || 5000,
   clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
+  googleTranslateApiKey: process.env.GOOGLE_TRANSLATE_API_KEY,
   mail: {
     host: process.env.MAIL_HOST,
     port: Number(process.env.MAIL_PORT || 587),

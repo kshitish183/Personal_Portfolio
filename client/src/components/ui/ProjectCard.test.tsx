@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import "../../i18n";
 import { projects } from "../../data/projects";
 import ProjectCard from "./ProjectCard";
 

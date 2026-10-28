@@ -1,4 +1,5 @@
 type SkillGroup = {
+  key: string;
   category: string;
   outcome: string;
   items: {
@@ -9,6 +10,7 @@ type SkillGroup = {
 
 export const skills: SkillGroup[] = [
   {
+    key: "frontend",
     category: "Frontend",
     outcome: "Build responsive, accessible interfaces that feel polished on mobile and desktop.",
     items: [
@@ -19,6 +21,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
+    key: "backend",
     category: "Backend",
     outcome: "Create REST APIs, contact flows, auth boundaries, and database-backed features.",
     items: [
@@ -29,6 +32,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
+    key: "devops",
     category: "DevOps",
     outcome: "Ship apps with clear environment configuration and deployment-ready builds.",
     items: [
@@ -39,6 +43,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
+    key: "tools",
     category: "Tools",
     outcome: "Debug, test APIs, inspect performance, and collaborate from mockup to release.",
     items: [

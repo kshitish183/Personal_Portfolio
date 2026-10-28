@@ -1,6 +1,7 @@
-export type ProjectCategory = "Full Stack" | "Frontend" | "UI System" | "DevOps";
+export type ProjectCategory = "frontend" | "fullStack" | "uiSystem" | "devOps";
 
 export type Project = {
+  key: string;
   title: string;
   category: ProjectCategory;
   description: string;
@@ -16,16 +17,17 @@ export type Project = {
 };
 
 export const projectCategories: ProjectCategory[] = [
-  "Frontend",
-  "Full Stack",
-  "UI System",
-  "DevOps"
+  "frontend",
+  "fullStack",
+  "uiSystem",
+  "devOps"
 ];
 
 export const projects: Project[] = [
   {
+    key: "mangaPortfolio",
     title: "Manga Portfolio",
-    category: "Frontend",
+    category: "frontend",
     description:
       "A comic-inspired portfolio experience with theme switching, localization, responsive sections, and recruiter-friendly project storytelling.",
     problem:
@@ -41,8 +43,9 @@ export const projects: Project[] = [
     accent: "red"
   },
   {
+    key: "dashboard",
     title: "Full-Stack Dashboard",
-    category: "Full Stack",
+    category: "fullStack",
     description:
       "A dashboard concept for protected workflows, API-backed records, clear loading states, and practical deployment boundaries.",
     problem:
@@ -57,8 +60,9 @@ export const projects: Project[] = [
     accent: "cyan"
   },
   {
+    key: "componentKit",
     title: "UI Component Kit",
-    category: "UI System",
+    category: "uiSystem",
     description:
       "A reusable set of cards, sections, buttons, form fields, and visual tokens powering the portfolio's comic system.",
     problem:
@@ -73,8 +77,9 @@ export const projects: Project[] = [
     accent: "yellow"
   },
   {
+    key: "deploymentFlow",
     title: "Deployment Flow",
-    category: "DevOps",
+    category: "devOps",
     description:
       "A deployment-ready plan for frontend hosting, backend environment variables, CORS, and contact form delivery.",
     problem:

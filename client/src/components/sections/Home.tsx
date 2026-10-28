@@ -34,7 +34,7 @@ function Home() {
           </a>
         </div>
 
-        <a aria-label="Scroll to about section" className="scroll-cue" href="#about">
+        <a aria-label={t("hero.scrollToAbout")} className="scroll-cue" href="#about">
           <ChevronDown size={34} />
         </a>
       </div>

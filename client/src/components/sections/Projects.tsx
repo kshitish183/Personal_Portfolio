@@ -5,14 +5,14 @@ import type { ProjectCategory } from "../../data/projects";
 import Section from "../ui/Section";
 import ProjectCard from "../ui/ProjectCard";
 
-type ProjectFilter = ProjectCategory | "All";
+type ProjectFilter = ProjectCategory | "all";
 
 function Projects() {
   const { t } = useTranslation();
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
-  const filters: ProjectFilter[] = ["All", ...projectCategories];
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+  const filters: ProjectFilter[] = ["all", ...projectCategories];
   const visibleProjects = useMemo(
-    () => projects.filter((project) => activeFilter === "All" || project.category === activeFilter),
+    () => projects.filter((project) => activeFilter === "all" || project.category === activeFilter),
     [activeFilter]
   );
 
@@ -26,13 +26,13 @@ function Projects() {
             onClick={() => setActiveFilter(filter)}
             type="button"
           >
-            {filter === "All" ? t("projects.all") : filter}
+            {filter === "all" ? t("projects.all") : t(`projects.categories.${filter}`)}
           </button>
         ))}
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         {visibleProjects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard key={project.key} project={project} />
         ))}
       </div>
     </Section>

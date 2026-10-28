@@ -1,4 +1,5 @@
 import { ExternalLink, Github } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import type { Project } from "../../data/projects";
 
 type ProjectCardProps = {
@@ -6,9 +7,15 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({ project }: ProjectCardProps) {
+  const { t } = useTranslation();
+  const translationKey = `projects.items.${project.key}`;
+
   return (
     <article className="project-card group overflow-hidden border border-white/15 bg-panel shadow-comic">
-      <div className={`project-preview project-preview-${project.accent}`} aria-label={`${project.title} interface preview`}>
+      <div
+        className={`project-preview project-preview-${project.accent}`}
+        aria-label={t("projects.labels.preview")}
+      >
         <div className="preview-window">
           <div className="preview-topbar">
             <span />
@@ -17,8 +24,12 @@ function ProjectCard({ project }: ProjectCardProps) {
           </div>
           <div className="preview-body">
             <div>
-              <p className="font-display text-4xl font-black uppercase text-paper/90">{project.badge}</p>
-              <p className="mt-2 text-xs text-paper/70">{project.category}</p>
+              <p className="font-display text-4xl font-black uppercase text-paper/90">
+                {t(`${translationKey}.badge`)}
+              </p>
+              <p className="mt-2 text-xs text-paper/70">
+                {t(`projects.categories.${project.category}`)}
+              </p>
             </div>
             <div className="preview-lines">
               <span />
@@ -29,22 +40,26 @@ function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
       <div className="p-6">
-        <p className="font-mono text-xs uppercase text-action">{project.category}</p>
-        <h3 className="font-display text-3xl font-black uppercase text-paper">{project.title}</h3>
-        <p className="mt-3 text-paper/75">{project.description}</p>
+        <p className="font-mono text-xs uppercase text-action">
+          {t(`projects.categories.${project.category}`)}
+        </p>
+        <h3 className="font-display text-3xl font-black uppercase text-paper">
+          {t(`${translationKey}.title`)}
+        </h3>
+        <p className="mt-3 text-paper/75">{t(`${translationKey}.description`)}</p>
 
         <dl className="mt-5 grid gap-3 text-sm leading-6 text-paper/75">
           <div>
-            <dt className="font-mono text-xs uppercase text-action">Problem</dt>
-            <dd>{project.problem}</dd>
+            <dt className="font-mono text-xs uppercase text-action">{t("projects.labels.problem")}</dt>
+            <dd>{t(`${translationKey}.problem`)}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs uppercase text-action">Role</dt>
-            <dd>{project.role}</dd>
+            <dt className="font-mono text-xs uppercase text-action">{t("projects.labels.role")}</dt>
+            <dd>{t(`${translationKey}.role`)}</dd>
           </div>
           <div>
-            <dt className="font-mono text-xs uppercase text-action">Impact</dt>
-            <dd>{project.impact}</dd>
+            <dt className="font-mono text-xs uppercase text-action">{t("projects.labels.impact")}</dt>
+            <dd>{t(`${translationKey}.impact`)}</dd>
           </div>
         </dl>
 
@@ -56,10 +71,10 @@ function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
         <ul className="mt-5 grid gap-2 text-sm text-paper/70">
-          {project.features.map((feature) => (
-            <li key={feature} className="flex items-center gap-2">
+          {project.features.map((_, index) => (
+            <li key={`${project.key}-${index}`} className="flex items-center gap-2">
               <span className="h-2 w-2 bg-action" aria-hidden="true" />
-              {feature}
+              {t(`${translationKey}.features.${index}`)}
             </li>
           ))}
         </ul>
@@ -67,11 +82,11 @@ function ProjectCard({ project }: ProjectCardProps) {
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="icon-link" href={project.demoUrl} target="_blank" rel="noreferrer">
             <ExternalLink size={18} />
-            Live
+            {t("projects.labels.live")}
           </a>
           <a className="icon-link" href={project.githubUrl} target="_blank" rel="noreferrer">
             <Github size={18} />
-            Code
+            {t("projects.labels.code")}
           </a>
         </div>
       </div>
