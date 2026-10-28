@@ -34,11 +34,13 @@ function Navbar({ isLightComic, onToggleTheme }: NavbarProps) {
         console.warn("Could not save the selected language.", error);
       }
     } catch (error) {
-      setLanguageError(error instanceof Error ? error.message : t("nav.translationError"));
+      setLanguageError(
+        error instanceof Error ? error.message : "Could not load Japanese translations. Please try again."
+      );
     } finally {
       setIsTranslating(false);
     }
-  }, [t]);
+  }, []);
 
   useEffect(() => {
     try {

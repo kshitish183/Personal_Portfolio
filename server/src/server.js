@@ -1,6 +1,4 @@
 const app = require("./app");
-const { env } = require("./config/env");
 
-app.listen(env.port, () => {
-  console.log(`Portfolio API running on port ${env.port}`);
-});
+// Vercel imports this Express app as a serverless handler.
+module.exports = app;
